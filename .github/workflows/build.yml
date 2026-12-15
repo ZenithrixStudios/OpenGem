@@ -42,6 +42,8 @@ jobs:
 
       - name: Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-${COMPILE_SDK} platforms;android-36 build-tools;${COMPILE_SDK}.0.0 ndk;${NDK_VERSION}"
 
       - name: Android SDK packages
         run: |
