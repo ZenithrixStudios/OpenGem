@@ -1,0 +1,38 @@
+OpenGem
+=======
+
+OpenGem is a modified version of AntiGem, refactored in place by Zenithrix Studios.
+
+Upstream project: AntiGem
+Copyright (C) 2026 Santosh Kurmi
+Licensed under the GNU General Public License, version 3 or later (see LICENSE).
+
+Modifications
+-------------
+Modified by Zenithrix Studios — December 2026
+
+The modifications include, but are not limited to:
+
+  * Rebranding the application as OpenGem by Zenithrix Studios.
+  * Moving the Kotlin/Java sources to the `com.zenithrix.opengem` package
+    (namespace). The installed application id is `ai.opengem`; debug builds use
+    `ai.opengev`. Both are exactly ten bytes, the length of `com.termux`, which
+    the Termux relocation code requires for its byte-for-byte path rewriting.
+  * Replacing the multi-step first-launch setup with the single Get Started
+    page, reopenable from Settings.
+  * Ready-made and user-built package packs for the Termux (`pkg`) and Ubuntu
+    chroot (`apt-get`) environments.
+  * A Legal & licenses page and the third-party attributions in
+    THIRD_PARTY_LICENSES.md.
+
+Every file that was edited for OpenGem carries the notice
+"Modified by Zenithrix Studios — December 2026" in its header. The mechanical
+package rename touched the remaining source files; this NOTICE is the prominent
+change notice required by GPL-3.0 section 5(a) for that repository-wide change.
+
+Copyright notices of AntiGem, Termux, PRoot and every other upstream component
+are preserved. The full GPL-3.0 text is in the LICENSE file.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.

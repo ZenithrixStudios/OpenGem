@@ -1,0 +1,41 @@
+# Copyright 2026 Zenithrix
+# SPDX-License-Identifier: GPL-3.0-only
+name: build-opengem
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-37 platforms;android-36 build-tools;37.0.0 ndk;27.1.12297006"
+
+      - name: Compile
+        run: ./gradlew :app:compileDebugKotlin --no-daemon --max-workers=1
+
+      - name: Assemble debug APK
+        run: ./gradlew :app:assembleDebug --no-daemon --max-workers=1
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: opengem-debug
+          path: app/build/outputs/apk/debug/app-debug.apk

@@ -1,0 +1,17 @@
+/*
+ * OpenGem — refactored in place from AntiGem.
+ * Modified by Zenithrix Studios — December 2026
+ *
+ * Copyright (C) 2026 Santosh Kurmi (AntiGem)
+ * Copyright (C) 2026 Zenithrix Studios (OpenGem modifications)
+ * Licensed under the GNU General Public License v3.0 or later; see the LICENSE file.
+ */
+package ai.opengev.app
+
+import com.zenithrix.opengem.data.service.OpenGemService
+
+/**
+ * Direct ai.opengev.app.TermuxService implementation for shell commands (e.g., termux-wake-lock,
+ * termux-wake-unlock) targeting explicit component ai.opengev.app.TermuxService.
+ */
+class TermuxService : OpenGemService()
