@@ -56,7 +56,7 @@ jobs:
       - name: Collect APK
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/debug/app-debug.apk out/OpenGem-debug.apk
+          cp "$(find app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' | head -n 1)" out/OpenGem-debug.apk
           ls -lh out/OpenGem-debug.apk
 
       - name: Upload APK
