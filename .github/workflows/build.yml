@@ -43,14 +43,7 @@ jobs:
       - name: Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: "platform-tools platforms;android-${COMPILE_SDK}.1 platforms;android-36 build-tools;${COMPILE_SDK}.0.0 ndk;${NDK_VERSION}"
-
-      - name: Android SDK packages
-        run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platform-tools" "platforms;android-${COMPILE_SDK}.1" \
-            "platforms;android-36" \
-            "build-tools;${COMPILE_SDK}.0.0" "ndk;${NDK_VERSION}"
+          packages: "platform-tools platforms;android-37.1 platforms;android-36 build-tools;37.0.0 ndk;27.1.12297006"
 
       - name: Compile Kotlin
         run: ./gradlew :app:compileDebugKotlin --no-daemon --max-workers=1 --stacktrace
