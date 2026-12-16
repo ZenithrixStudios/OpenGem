@@ -78,7 +78,7 @@ open class OpenGemService : Service(), LifecycleOwner, ViewModelStoreOwner, Save
          * name. The manifest declares it as [context.packageName].app.TermuxService.
          */
         private fun termuxServiceIntent(context: Context): Intent =
-            Intent(ComponentName(context.packageName, "${context.packageName}.app.TermuxService"))
+            Intent().setComponent(ComponentName(context.packageName, "${context.packageName}.app.TermuxService"))
 
         /**
          * [fromForeground]: called while an OpenGem screen is up. Then a plain startService() is used: onCreate still
